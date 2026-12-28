@@ -113,7 +113,7 @@ fun TrackRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         CroppedThumb(
-            url = track.thumbnailUrl,
+            url = track.thumbUrl,
             contentDescription = track.title,
             cornerRadius = 8.dp,
             modifier = Modifier.size(48.dp)
@@ -141,7 +141,7 @@ fun TrackRow(
             trailing()
         } else {
             Text(
-                text = formatTime(track.durationSec),
+                text = formatTime(track.durationSec * 1000L),
                 color = CynColors.TextMuted,
                 fontSize = 12.sp
             )
@@ -159,12 +159,12 @@ private fun CollageThumb(tracks: List<Track>, size: Dp, cornerRadius: Dp = 10.dp
             .background(Color(0xFF20252C))
     ) {
         Row(modifier = Modifier.weight(1f)) {
-            CroppedThumb(tracks.getOrNull(0)?.thumbnailUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
-            CroppedThumb(tracks.getOrNull(1)?.thumbnailUrl ?: tracks.getOrNull(0)?.thumbnailUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
+            CroppedThumb(tracks.getOrNull(0)?.thumbUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
+            CroppedThumb(tracks.getOrNull(1)?.thumbUrl ?: tracks.getOrNull(0)?.thumbUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
         }
         Row(modifier = Modifier.weight(1f)) {
-            CroppedThumb(tracks.getOrNull(2)?.thumbnailUrl ?: tracks.getOrNull(0)?.thumbnailUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
-            CroppedThumb(tracks.getOrNull(3)?.thumbnailUrl ?: tracks.getOrNull(1)?.thumbnailUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
+            CroppedThumb(tracks.getOrNull(2)?.thumbUrl ?: tracks.getOrNull(0)?.thumbUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
+            CroppedThumb(tracks.getOrNull(3)?.thumbUrl ?: tracks.getOrNull(1)?.thumbUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
         }
     }
 }
@@ -364,7 +364,7 @@ fun BerandaScreen(
                         }
                         Spacer(Modifier.height(5.dp))
                         Text(
-                            text = "Hari ini ${formatTime(todaySeconds.coerceAtMost(120))} dari 2:00 menit",
+                            text = "Hari ini ${formatTime(todaySeconds.coerceAtMost(120) * 1000L)} dari 2:00 menit",
                             color = CynColors.TextMuted,
                             fontSize = 11.sp
                         )
@@ -497,7 +497,7 @@ fun BerandaScreen(
                         Column(
                             modifier = Modifier.width(138.dp).clickable { onPlayTrack(t) }
                         ) {
-                            CroppedThumb(t.thumbnailUrl, t.title, 14.dp, Modifier.size(138.dp))
+                            CroppedThumb(t.thumbUrl, t.title, 14.dp, Modifier.size(138.dp))
                             Spacer(Modifier.height(6.dp))
                             Text(t.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(t.artist, color = CynColors.TextSecondary, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -661,7 +661,7 @@ fun PustakaScreen(
                     Column(modifier = Modifier.weight(1f).clickable { onOpenPlaylist("Favorit kamu", likedTracks) }) {
                         Box(modifier = Modifier.fillMaxWidth().aspectRatio(1f)) {
                             CroppedThumb(
-                                url = (likedTracks.firstOrNull() ?: tracks.firstOrNull())?.thumbnailUrl ?: "",
+                                url = (likedTracks.firstOrNull() ?: tracks.firstOrNull())?.thumbUrl ?: "",
                                 contentDescription = "Favorit kamu",
                                 cornerRadius = 18.dp,
                                 modifier = Modifier.fillMaxSize()
@@ -1071,7 +1071,7 @@ fun KamuScreen(
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items((historyTracks.ifEmpty { tracks }).take(8)) { t ->
                         CroppedThumb(
-                            url = t.thumbnailUrl,
+                            url = t.thumbUrl,
                             contentDescription = t.title,
                             cornerRadius = 10.dp,
                             modifier = Modifier.size(54.dp).clickable { onPlayTrack(t) }
@@ -1362,7 +1362,7 @@ fun KilasBalikOverlay(
                     1 -> Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                         val top = tracks.firstOrNull()
                         if (top != null) {
-                            CroppedThumb(top.thumbnailUrl, top.title, 22.dp, Modifier.size(210.dp))
+                            CroppedThumb(top.thumbUrl, top.title, 22.dp, Modifier.size(210.dp))
                             Spacer(Modifier.height(18.dp))
                             Text(top.title, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
                             Text(top.artist, color = Color.White.copy(alpha = 0.85f), fontSize = 15.sp)
@@ -1523,7 +1523,7 @@ fun SettingsScreen(
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("Data & Uji Streak", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                         Text(
-                            "Streak saat ini: $streakDays hari (${streakLabel(streakDays)}) · Hari ini: ${formatTime(todaySeconds)}",
+                            "Streak saat ini: $streakDays hari (${streakLabel(streakDays)}) · Hari ini: ${formatTime(todaySeconds * 1000L)}",
                             color = CynColors.TextSecondary,
                             fontSize = 12.sp
                         )

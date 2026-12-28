@@ -521,7 +521,7 @@ fun MiniPlayerCapsule(
             verticalAlignment = Alignment.CenterVertically
         ) {
             CroppedThumb(
-                url = track.thumbnailUrl,
+                url = track.thumbUrl,
                 contentDescription = track.title,
                 cornerRadius = 10.dp,
                 modifier = Modifier.size(44.dp)
@@ -817,7 +817,7 @@ fun FullPlayerOverlay(
         // Full-bleed blurred album backdrop (Kabut sampul)
         if (backdrop == PlayerBackdrop.KABUT_SAMPUL) {
             AsyncImage(
-                model = track.thumbnailUrl,
+                model = track.thumbUrl,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
@@ -945,7 +945,7 @@ fun FullPlayerOverlay(
                                     }
                             ) {
                                 CroppedThumb(
-                                    url = track.thumbnailUrl,
+                                    url = track.thumbUrl,
                                     contentDescription = track.title,
                                     cornerRadius = 24.dp,
                                     modifier = Modifier.fillMaxSize()
@@ -972,7 +972,7 @@ fun FullPlayerOverlay(
                         }
                         PlayerLayout.KLASIK -> {
                             CroppedThumb(
-                                url = track.thumbnailUrl,
+                                url = track.thumbUrl,
                                 contentDescription = track.title,
                                 cornerRadius = 20.dp,
                                 modifier = Modifier
@@ -991,7 +991,7 @@ fun FullPlayerOverlay(
                             ) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                                     CroppedThumb(
-                                        url = track.thumbnailUrl,
+                                        url = track.thumbUrl,
                                         contentDescription = track.title,
                                         cornerRadius = 18.dp,
                                         modifier = Modifier.fillMaxWidth(0.76f).aspectRatio(1f)
@@ -1206,7 +1206,7 @@ fun FullPlayerOverlay(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(formatTime((positionMs / 1000L).toInt()), color = CynColors.TextSecondary, fontSize = 11.sp)
+                Text(formatTime(positionMs), color = CynColors.TextSecondary, fontSize = 11.sp)
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(10.dp))
@@ -1221,7 +1221,7 @@ fun FullPlayerOverlay(
                     )
                 }
                 val rem = ((safeDuration - positionMs).coerceAtLeast(0L) / 1000L).toInt()
-                Text("-${formatTime(rem)}", color = CynColors.TextSecondary, fontSize = 11.sp)
+                Text("-${formatTime((safeDuration - positionMs).coerceAtLeast(0L))}", color = CynColors.TextSecondary, fontSize = 11.sp)
             }
 
             Spacer(Modifier.height(10.dp))
@@ -1313,7 +1313,7 @@ fun FullPlayerOverlay(
             ) {
                 if (nextTrack != null) {
                     CroppedThumb(
-                        url = nextTrack.thumbnailUrl,
+                        url = nextTrack.thumbUrl,
                         contentDescription = null,
                         cornerRadius = 8.dp,
                         modifier = Modifier.size(36.dp)
@@ -1518,7 +1518,7 @@ fun FullPlayerOverlay(
                                             .padding(vertical = 8.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        CroppedThumb(item.thumbnailUrl, null, cornerRadius = 8.dp, modifier = Modifier.size(44.dp))
+                                        CroppedThumb(item.thumbUrl, null, cornerRadius = 8.dp, modifier = Modifier.size(44.dp))
                                         Spacer(Modifier.width(12.dp))
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(item.title, color = if (item.id == track.id) Color(0xFF38BDF8) else Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)

@@ -90,9 +90,9 @@ private fun CynMusicApp() {
     var tracks by remember { mutableStateOf(DEFAULT_SONGS) }
     var likedIds by remember { mutableStateOf(initial.likedIds) }
     var playlists by remember { mutableStateOf(initial.playlists) }
-    var recentSearches by remember { mutableStateOf(initial.recentSearches) }
+    var recentSearches by remember { mutableStateOf(initial.searchHistory) }
     var streakDays by remember { mutableIntStateOf(initial.streakDays) }
-    var todaySeconds by remember { mutableIntStateOf(initial.todaySeconds) }
+    var todaySeconds by remember { mutableIntStateOf(initial.listenedTodaySec) }
     var historyTracks by remember { mutableStateOf<List<Track>>(emptyList()) }
 
     var searchQuery by remember { mutableStateOf("") }
@@ -139,10 +139,10 @@ private fun CynMusicApp() {
             PersistedState(
                 likedIds = likedIds,
                 playlists = playlists,
-                recentSearches = recentSearches,
+                searchHistory = recentSearches,
                 streakDays = streakDays,
-                todaySeconds = todaySeconds,
-                lastStreakDate = initial.lastStreakDate
+                listenedTodaySec = todaySeconds,
+                streakIncrementedToday = todaySeconds >= 120
             )
         )
     }
@@ -151,7 +151,7 @@ private fun CynMusicApp() {
         lyrics = emptyList()
         lyricsLoading = true
         scope.launch {
-            val found = runCatching { MusicEngine.fetchLyrics(track.title, track.artist, track.durationSec) }
+            val found = runCatching { MusicEngine.fetchLyrics(track.title, track.artist) }
                 .getOrDefault(emptyList())
             lyrics = found
             lyricsLoading = false
