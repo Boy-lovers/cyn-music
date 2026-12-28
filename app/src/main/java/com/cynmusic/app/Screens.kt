@@ -159,12 +159,12 @@ private fun CollageThumb(tracks: List<Track>, size: Dp, cornerRadius: Dp = 10.dp
             .background(Color(0xFF20252C))
     ) {
         Row(modifier = Modifier.weight(1f)) {
-            CroppedThumb(tracks.getOrNull(0)?.thumbUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
-            CroppedThumb(tracks.getOrNull(1)?.thumbUrl ?: tracks.getOrNull(0)?.thumbUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
+            CroppedThumb(tracks.getOrNull(0)?.thumbUrl ?: "", null, modifier = Modifier.weight(1f).fillMaxHeight(), cornerRadius = 0.dp)
+            CroppedThumb(tracks.getOrNull(1)?.thumbUrl ?: tracks.getOrNull(0)?.thumbUrl ?: "", null, modifier = Modifier.weight(1f).fillMaxHeight(), cornerRadius = 0.dp)
         }
         Row(modifier = Modifier.weight(1f)) {
-            CroppedThumb(tracks.getOrNull(2)?.thumbUrl ?: tracks.getOrNull(0)?.thumbUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
-            CroppedThumb(tracks.getOrNull(3)?.thumbUrl ?: tracks.getOrNull(1)?.thumbUrl ?: "", null, 0.dp, Modifier.weight(1f).fillMaxHeight())
+            CroppedThumb(tracks.getOrNull(2)?.thumbUrl ?: tracks.getOrNull(0)?.thumbUrl ?: "", null, modifier = Modifier.weight(1f).fillMaxHeight(), cornerRadius = 0.dp)
+            CroppedThumb(tracks.getOrNull(3)?.thumbUrl ?: tracks.getOrNull(1)?.thumbUrl ?: "", null, modifier = Modifier.weight(1f).fillMaxHeight(), cornerRadius = 0.dp)
         }
     }
 }
@@ -497,7 +497,7 @@ fun BerandaScreen(
                         Column(
                             modifier = Modifier.width(138.dp).clickable { onPlayTrack(t) }
                         ) {
-                            CroppedThumb(t.thumbUrl, t.title, 14.dp, Modifier.size(138.dp))
+                            CroppedThumb(t.thumbUrl, t.title, modifier = Modifier.size(138.dp), cornerRadius = 14.dp)
                             Spacer(Modifier.height(6.dp))
                             Text(t.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(t.artist, color = CynColors.TextSecondary, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -1362,7 +1362,7 @@ fun KilasBalikOverlay(
                     1 -> Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                         val top = tracks.firstOrNull()
                         if (top != null) {
-                            CroppedThumb(top.thumbUrl, top.title, 22.dp, Modifier.size(210.dp))
+                            CroppedThumb(top.thumbUrl, top.title, modifier = Modifier.size(210.dp), cornerRadius = 22.dp)
                             Spacer(Modifier.height(18.dp))
                             Text(top.title, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
                             Text(top.artist, color = Color.White.copy(alpha = 0.85f), fontSize = 15.sp)
