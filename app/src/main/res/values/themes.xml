@@ -1,0 +1,6 @@
+<resources>
+    <color name="black">#07090C</color>
+    <style name="Theme.CynMusic" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/black</item>
+    </style>
+</resources>
