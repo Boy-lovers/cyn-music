@@ -247,7 +247,7 @@ private fun QueueSheet(s: CynState, vm: CynViewModel) {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             PillButton("Acak", Modifier.weight(1f), Icons.Rounded.Shuffle, s.shuffle, vm::toggleShuffle)
-            PillButton("Ulangi: ${s.repeat}", Modifier.weight(1f), Icons.Rounded.Repeat, s.repeat != RepeatMode.Mati, vm::cycleRepeat)
+            PillButton("Ulangi: ${s.repeat}", Modifier.weight(1f), Icons.Rounded.Repeat, s.repeat != com.cyn.music.model.RepeatMode.Mati, vm::cycleRepeat)
         }
         LazyColumn {
             itemsIndexed(s.queue, key = { _, song -> song.id }) { i, song ->
